@@ -1,0 +1,42 @@
+import requests
+from bs4 import BeautifulSoup
+import time
+import csv
+
+URL = "https://quotes.toscrape.com"
+RUNS = 1000
+OUTPUT_FILE = "quotes_bs4_times.csv"
+
+results = []
+
+start_total = time.time() 
+
+for run_id in range(1, RUNS + 1):
+    request_start = time.time()
+    response = requests.get(URL)
+    request_end = time.time()
+    request_time = request_end - request_start
+
+    parse_start = time.time()
+    soup = BeautifulSoup(response.text, "html.parser")
+    quotes = soup.select(".quote .text")
+    parse_end = time.time()
+    parse_time = parse_end - parse_start
+
+    results.append({
+        "run_id": run_id,
+        "request_time": request_time,
+        "parse_time": parse_time,
+        "quotes_count": len(quotes)
+    })
+
+with open(OUTPUT_FILE, "w", newline="", encoding="utf-8") as f:
+    writer = csv.DictWriter(f, fieldnames=["run_id", "request_time", "parse_time", "quotes_count"])
+    writer.writeheader()
+    writer.writerows(results)
+
+end_total = time.time() 
+total_time = end_total - start_total
+
+print(f"Saved results to {OUTPUT_FILE}")
+print(f"Total script runtime: {total_time:.2f} seconds")
