@@ -4,7 +4,9 @@ import time
 class QuotesSpider(scrapy.Spider):
     name = "quotes_test"
     allowed_domains = ["quotes.toscrape.com"]
-    start_urls = ["https://quotes.toscrape.com"]
+    # A plain start_urls entry would add one request without our timing meta,
+    # so the URL lives in a constant and start_requests issues every request.
+    TARGET = "https://quotes.toscrape.com"
 
     custom_settings = {
         # CSV output
@@ -13,16 +15,24 @@ class QuotesSpider(scrapy.Spider):
         }
     }
 
+    async def start(self):
+        # Scrapy 2.13+ calls start(); older versions call start_requests().
+        for request in self.start_requests():
+            yield request
+
     def start_requests(self):
         for i in range(1000):  # 1000 runs
             yield scrapy.Request(
-                url=self.start_urls[0],
+                url=self.TARGET,
                 callback=self.parse,
+                dont_filter=True,  # the runs hit one URL on purpose, keep the dupefilter out
                 meta={'run_id': i+1, 'request_start': time.time()}
             )
 
     def parse(self, response):
-        request_start = response.meta['request_start']
+        request_start = response.meta.get('request_start')
+        if request_start is None:
+            return  # a request that did not come from start_requests
         request_end = time.time()
         request_time = request_end - request_start
 

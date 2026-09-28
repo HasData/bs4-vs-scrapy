@@ -1,0 +1,33 @@
+{
+ "docs": {
+  "catalogue page": 50469,
+  "Wikipedia HTML article": 798286
+ },
+ "reps": 30,
+ "times_ms": {
+  "catalogue page": {
+   "html.parser": 36.8,
+   "lxml": 28.2,
+   "html5lib": 68.1
+  },
+  "Wikipedia HTML article": {
+   "html.parser": 484.8,
+   "lxml": 352.6,
+   "html5lib": 1007.2
+  }
+ },
+ "recovery": {
+  "unclosed p chain": {
+   "input": "<p>first<p>second<p>third",
+   "html.parser": "<p>first<p>second<p>third</p></p></p>",
+   "lxml": "<p>first</p><p>second</p><p>third</p>",
+   "html5lib": "<p>first</p><p>second</p><p>third</p>"
+  },
+  "misnested inline": {
+   "input": "<b>bold <i>both</b> italic</i> plain",
+   "html.parser": "<b>bold <i>both</i></b> italic plain",
+   "lxml": "<b>bold <i>both</i></b> italic plain",
+   "html5lib": "<b>bold <i>both</i></b><i> italic</i> plain"
+  }
+ }
+}

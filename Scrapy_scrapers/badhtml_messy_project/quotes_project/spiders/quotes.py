@@ -1,40 +1,52 @@
 import scrapy
-import time
-import csv
+from bs4 import BeautifulSoup
 
-class QuotesSpider(scrapy.Spider):
+
+class BadHtmlSpider(scrapy.Spider):
+    """Scrapy fetches, BeautifulSoup parses.
+
+    badhtml.com serves deliberately broken markup, and BS4's tolerant
+    traversal handles it where raw selectors give up. The trade is memory
+    (BS4 builds the whole tree) for parsing flexibility, while the Scrapy
+    engine keeps its asynchronous speed.
+    """
+
     name = "quotes_test"
-    allowed_domains = ["quotes.toscrape.com"]
-    start_urls = ["https://quotes.toscrape.com"]
-
-    custom_settings = {
-        # CSV output
-        "FEEDS": {
-            "quotes_times.csv": {"format": "csv", "overwrite": True},
-        }
-    }
-
-    def start_requests(self):
-        for i in range(5):  # 1000 runs
-            yield scrapy.Request(
-                url=self.start_urls[0],
-                callback=self.parse,
-                meta={'run_id': i+1, 'request_start': time.time()}
-            )
+    allowed_domains = ["badhtml.com"]
+    start_urls = ["https://badhtml.com/"]
 
     def parse(self, response):
-        request_start = response.meta['request_start']
-        request_end = time.time()
-        request_time = request_end - request_start
+        soup = BeautifulSoup(response.text, "html.parser")
+        data = {}
 
-        parse_start = time.time()
-        quotes = [q.css('.text::text').get() for q in response.css('.quote')]
-        parse_end = time.time()
-        parse_time = parse_end - parse_start
+        article = soup.find("article")
+        h1_tag = article.find("h1") if article else None
+        data["H1"] = h1_tag.text.strip() if h1_tag else ""
 
-        yield {
-            'run_id': response.meta['run_id'],
-            'request_time': request_time,
-            'parse_time': parse_time,
-            'quotes_count': len(quotes)
-        }
+        article_links = []
+        if article:
+            for a in article.find_all("a"):
+                article_links.append({
+                    "Link": a.get("href"),
+                    "Text": a.get_text(strip=True),
+                })
+        data["Article Links"] = article_links
+
+        tips = []
+        tip_list = soup.find("ul", class_="tiplist")
+        if tip_list:
+            for li in tip_list.find_all("li"):
+                tips.append(li.get_text(strip=True))
+        data["Tips"] = tips
+
+        footer_links = []
+        footnotes = soup.find(id="footnotes")
+        if footnotes:
+            for a in footnotes.find_all("a"):
+                footer_links.append({
+                    "Footer link": a.get("href"),
+                    "Text": a.get_text(strip=True),
+                })
+        data["Footer Links"] = footer_links
+
+        yield data

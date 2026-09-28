@@ -1,10 +1,8 @@
-![Python](https://img.shields.io/badge/python-3.13+-blue)
-![Scrapy](https://img.shields.io/badge/Scrapy-Framework-green)
-![BeautifulSoup](https://img.shields.io/badge/BeautifulSoup4-Parser-yellow)
+# BeautifulSoup vs Scrapy Experiments
 
-# Web Scraping Experiments: BeautifulSoup vs Scrapy
+![Python 3.13 or newer badge](https://img.shields.io/badge/python-3.13+-blue) ![Scrapy framework badge](https://img.shields.io/badge/Scrapy-Framework-green) ![BeautifulSoup 4 parser badge](https://img.shields.io/badge/BeautifulSoup4-Parser-yellow)
 
-[![HasData_bannner](banner.png)](https://hasdata.com/)
+[![HasData, the web scraping API used in the middleware project](banner.png)](https://hasdata.com/)
 
 This repository contains multiple web scraping examples using different Python tools and techniques. It serves as a comparison of **BeautifulSoup** and **Scrapy**, along with some advanced variations like threading, asyncio, and middleware usage.
 
@@ -21,6 +19,8 @@ This repository contains multiple web scraping examples using different Python t
 
 
 ## Project Structure
+
+Two folders, one per stack, plus the parser benchmark.
 
 ```
 
@@ -39,7 +39,11 @@ README.md
 
 ```
 
+The Scrapy projects keep the standard layout, settings and spiders per folder.
+
 ## Included Scrapers
+
+Each entry names its file and what it adds.
 
 ### 1. BeautifulSoup + Requests
 - `only_bs4_and_requests.py`  
@@ -59,12 +63,16 @@ README.md
   Scrapy project enhanced with **HasData API** as middleware.
 
 - `badhtml_messy_project/quotes_project/`  
-  Scrapy project combining Scrapy and BeautifulSoup for scraping [badhtml.com](https://badhtml.com/).
+  Scrapy project combining Scrapy and BeautifulSoup for messy, broken markup.
 
 
 ## How to Run
 
+No shared setup, each script is self-contained.
+
 ### BeautifulSoup scripts
+
+Run them straight from the repo root.
 
 ```bash
 python Beautiful_Soup_scrapers/only_bs4_and_requests.py
@@ -72,28 +80,32 @@ python Beautiful_Soup_scrapers/bs4_requests_threads.py
 python Beautiful_Soup_scrapers/bs4_asyncio_aiohttp.py
 ```
 
+The three scripts fetch the same pages, so timings compare directly.
+
 ### Scrapy projects
 
 Navigate to the project folder:
 
 ```bash
 cd Scrapy_scrapers/quotes_project
-scrapy crawl quotes -o quotes.json
+scrapy crawl quotes_test -o quotes.json
 ```
 
 For `quotes_project_hasdata`:
 
 ```bash
 cd Scrapy_scrapers/quotes_project_hasdata
-scrapy crawl quotes -o quotes_hasdata.json
+scrapy crawl quotes_test -o quotes_hasdata.json
 ```
 
 For `badhtml_messy_project` (Scrapy + BeautifulSoup):
 
 ```bash
 cd Scrapy_scrapers/badhtml_messy_project/quotes_project
-scrapy crawl badhtml -o badhtml.json
+scrapy crawl quotes_test -o badhtml.json
 ```
+
+Each crawl writes its JSON next to the project.
 
 ## Notes
 
@@ -102,6 +114,10 @@ scrapy crawl badhtml -o badhtml.json
 * Scrapy projects are scalable, support pipelines, middlewares, and asynchronous scraping.
 * Advanced scripts (threading, asyncio) demonstrate performance improvements for multiple requests.
 
+
+## Parser Benchmark
+
+`benchmark/` measures the three parsers Beautiful Soup can run: `html.parser`, `lxml` and `html5lib`. Two real documents (a 50 KB catalogue page and a 790 KB Wikipedia article), 30 repetitions each, medians in `benchmark/results/parser_bench.json`. On the large document `lxml` parses in 353 ms against 485 ms for `html.parser` and 1,007 ms for `html5lib`. The results file also records how each parser repairs an unclosed `<p>` chain and misnested inline tags, the two cases where they genuinely disagree.
 
 ## 📎 More Resources
 
