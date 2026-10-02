@@ -2,7 +2,7 @@
 
 ![Python 3.13 or newer badge](https://img.shields.io/badge/python-3.13+-blue) ![Scrapy framework badge](https://img.shields.io/badge/Scrapy-Framework-green) ![BeautifulSoup 4 parser badge](https://img.shields.io/badge/BeautifulSoup4-Parser-yellow)
 
-[![HasData, the web scraping API used in the middleware project](banner.png)](https://hasdata.com/)
+[![HasData, the web scraping API used in the middleware project](banner.png)](https://hasdata.com/?utm_source=github&utm_medium=syndication&utm_campaign=scrapy-vs-beautifulsoup&utm_content=bs4-vs-scrapy-readme)
 
 This repository contains multiple web scraping examples using different Python tools and techniques. It serves as a comparison of **BeautifulSoup** and **Scrapy**, along with some advanced variations like threading, asyncio, and middleware usage.
 
@@ -121,6 +121,6 @@ Each crawl writes its JSON next to the project.
 
 ## 📎 More Resources
 
-* The article with results: [Scrapy vs. Beautiful Soup: The 2025 Engineering Benchmark](https://hasdata.com/blog/scrapy-vs-beautifulsoup)
+* The article with results: [Scrapy vs. Beautiful Soup: The 2025 Engineering Benchmark](https://hasdata.com/blog/scrapy-vs-beautifulsoup?utm_source=github&utm_medium=syndication&utm_campaign=scrapy-vs-beautifulsoup&utm_content=bs4-vs-scrapy-readme)
 * Discord: [Join the community](https://discord.com/invite/QeuPtWpkAt)
 * Star this repo if helpful ⭐
