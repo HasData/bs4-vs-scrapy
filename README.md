@@ -1,5 +1,9 @@
 # BeautifulSoup vs Scrapy Experiments
 
+To get pages without running browsers and proxies yourself, use the [Web Scraping API](https://hasdata.com/apis/web-scraping-api?utm_source=github&utm_medium=syndication&utm_campaign=bs4-vs-scrapy) from HasData.
+
+[Get an API key](https://app.hasdata.com/sign-up?utm_source=github&utm_medium=syndication&utm_campaign=bs4-vs-scrapy) | [API documentation](https://docs.hasdata.com/apis/web-scraping-api/quickstart?utm_source=github&utm_medium=syndication&utm_campaign=bs4-vs-scrapy)
+
 ![Python 3.13 or newer badge](https://img.shields.io/badge/python-3.13+-blue) ![Scrapy framework badge](https://img.shields.io/badge/Scrapy-Framework-green) ![BeautifulSoup 4 parser badge](https://img.shields.io/badge/BeautifulSoup4-Parser-yellow)
 
 [![HasData, the web scraping API used in the middleware project](banner.png)](https://hasdata.com/?utm_source=github&utm_medium=syndication&utm_campaign=scrapy-vs-beautifulsoup&utm_content=bs4-vs-scrapy-readme)
