@@ -14,8 +14,8 @@ class HasDataMiddleware:
         payload = {
             "url": request.url,
             "outputFormat": ["html"],
-            # "js_render": True,  # <--- Uncomment for React/Vue sites
-            # "proxy_country": "US" # <--- Uncomment for geo-restricted data
+            # "jsRendering": True,  # <--- Uncomment for React/Vue sites
+            # "proxyCountry": "US" # <--- Uncomment for geo-restricted data
         }
         
         new_meta = request.meta.copy()

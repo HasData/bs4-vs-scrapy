@@ -5,7 +5,7 @@ import csv
 class QuotesSpider(scrapy.Spider):
     name = "quotes_test"
     allowed_domains = ["quotes.toscrape.com", "api.hasdata.com"]
-    start_urls = ["https://quotes.toscrape.com"]
+    TARGET = "https://quotes.toscrape.com"
 
     custom_settings = {
         # CSV output
@@ -20,7 +20,7 @@ class QuotesSpider(scrapy.Spider):
             yield request
 
     def start_requests(self):
-        for i in range(5):  # 1000 runs
+        for i in range(5):  # 5 runs, each one costs API credits
             yield scrapy.Request(
                 url=self.TARGET,
                 callback=self.parse,

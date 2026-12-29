@@ -72,7 +72,11 @@ Each entry names its file and what it adds.
 
 ## How to Run
 
-No shared setup, each script is self-contained.
+No shared setup, each script is self-contained. One command installs the libraries they import:
+
+```bash
+pip install requests beautifulsoup4 aiohttp scrapy
+```
 
 ### BeautifulSoup scripts
 
@@ -95,7 +99,7 @@ cd Scrapy_scrapers/quotes_project
 scrapy crawl quotes_test -o quotes.json
 ```
 
-For `quotes_project_hasdata`:
+For `quotes_project_hasdata`, put your HasData API key into `HASDATA_API_KEY` in `quotes_project/settings.py` first:
 
 ```bash
 cd Scrapy_scrapers/quotes_project_hasdata
@@ -126,5 +130,5 @@ Each crawl writes its JSON next to the project.
 ## 📎 More Resources
 
 * The article with results: [Scrapy vs. Beautiful Soup: The 2025 Engineering Benchmark](https://hasdata.com/blog/scrapy-vs-beautifulsoup?utm_source=github&utm_medium=syndication&utm_campaign=scrapy-vs-beautifulsoup&utm_content=bs4-vs-scrapy-readme)
-* Discord: [Join the community](https://discord.com/invite/QeuPtWpkAt)
+* Discord: [Join the community](https://hasdata.com/join-discord)
 * Star this repo if helpful ⭐
