@@ -6,6 +6,10 @@
 
 This repository contains multiple web scraping examples using different Python tools and techniques. It serves as a comparison of **BeautifulSoup** and **Scrapy**, along with some advanced variations like threading, asyncio, and middleware usage.
 
+In `quotes_project_hasdata`, a downloader middleware sends the requests to the [HasData Web Scraping API](https://hasdata.com/apis/web-scraping-api?utm_source=github&utm_medium=syndication&utm_campaign=scrapy-vs-beautifulsoup&utm_content=bs4-vs-scrapy-readme-link) and hands the response to Scrapy.
+
+[Get an API key](https://app.hasdata.com/sign-up?utm_source=github&utm_medium=syndication&utm_campaign=scrapy-vs-beautifulsoup&utm_content=bs4-vs-scrapy-readme-link) · [API documentation](https://docs.hasdata.com/apis/web-scraping-api/quickstart?utm_source=github&utm_medium=syndication&utm_campaign=scrapy-vs-beautifulsoup&utm_content=bs4-vs-scrapy-readme-link)
+
 ## Table of Contents
 
 1. [Project Structure](#project-structure)
