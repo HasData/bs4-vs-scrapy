@@ -34,9 +34,13 @@ Beautiful_Soup_scrapers/
 └── only_bs4_and_requests.py      # Simple scraper using requests + BeautifulSoup
 
 Scrapy_scrapers/
-├── badhtml_messy_project/        # Scrapy project for scraping quotes
+├── badhtml_messy_project/        # Scrapy + BeautifulSoup on broken HTML (badhtml.com)
 ├── quotes_project/               # Standard Scrapy project scraping quotes
 └── quotes_project_hasdata/       # Scrapy project using HasData API middleware
+
+benchmark/
+├── parser_bench.py               # html.parser vs lxml vs html5lib
+└── results/parser_bench.json     # medians and repair output
 
 banner.png                        # banner image
 README.md
@@ -72,10 +76,10 @@ Each entry names its file and what it adds.
 
 ## How to Run
 
-No shared setup, each script is self-contained. One command installs the libraries they import:
+No shared setup, each script is self-contained. One command installs the libraries they import, `lxml` and `html5lib` included for the parser benchmark:
 
 ```bash
-pip install requests beautifulsoup4 aiohttp scrapy
+pip install requests beautifulsoup4 aiohttp scrapy lxml html5lib
 ```
 
 ### BeautifulSoup scripts
@@ -113,11 +117,11 @@ cd Scrapy_scrapers/badhtml_messy_project/quotes_project
 scrapy crawl quotes_test -o badhtml.json
 ```
 
-Each crawl writes its JSON next to the project.
+Each crawl writes its JSON (`-o`) into the folder you run it from. `quotes_project` and `quotes_project_hasdata` also write the same timing rows to `quotes_times.csv`.
 
 ## Notes
 
-* Each scraper saves results in structured JSON format.
+* BeautifulSoup scripts write their timings to CSV (`quotes_bs4_*_times.csv`); Scrapy crawls write JSON with `-o`.
 * BeautifulSoup scripts are simpler and better for small projects.
 * Scrapy projects are scalable, support pipelines, middlewares, and asynchronous scraping.
 * Advanced scripts (threading, asyncio) demonstrate performance improvements for multiple requests.
@@ -125,10 +129,10 @@ Each crawl writes its JSON next to the project.
 
 ## Parser Benchmark
 
-`benchmark/` measures the three parsers Beautiful Soup can run: `html.parser`, `lxml` and `html5lib`. Two real documents (a 50 KB catalogue page and a 790 KB Wikipedia article), 30 repetitions each, medians in `benchmark/results/parser_bench.json`. On the large document `lxml` parses in 353 ms against 485 ms for `html.parser` and 1,007 ms for `html5lib`. The results file also records how each parser repairs an unclosed `<p>` chain and misnested inline tags, the two cases where they genuinely disagree.
+`benchmark/` measures the three parsers Beautiful Soup can run: `html.parser`, `lxml` and `html5lib`. Two real documents (a 50 KB catalogue page and a 798 KB Wikipedia article), 30 repetitions each, medians in `benchmark/results/parser_bench.json`. On the large document `lxml` parses in 353 ms against 485 ms for `html.parser` and 1,007 ms for `html5lib`. The results file also records how each parser repairs an unclosed `<p>` chain and misnested inline tags, the two cases where they genuinely disagree.
 
 ## 📎 More Resources
 
-* The article with results: [Scrapy vs. Beautiful Soup: The 2025 Engineering Benchmark](https://hasdata.com/blog/scrapy-vs-beautifulsoup?utm_source=github&utm_medium=syndication&utm_campaign=scrapy-vs-beautifulsoup&utm_content=bs4-vs-scrapy-readme)
+* The article with results: [Scrapy vs Beautiful Soup With Speed, Memory and Broken HTML Tests](https://hasdata.com/blog/scrapy-vs-beautifulsoup?utm_source=github&utm_medium=syndication&utm_campaign=scrapy-vs-beautifulsoup&utm_content=bs4-vs-scrapy-readme)
 * Discord: [Join the community](https://hasdata.com/join-discord)
 * Star this repo if helpful ⭐
